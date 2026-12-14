@@ -1,0 +1,403 @@
+/* ==========================================================================
+   KidMap — Base: design tokens, reset, typography, utilities
+   Brochure palette: cream / sky blue / royal blue / deep navy / orange /
+   crimson / gold / cyan. Rounded friendly type (Nunito) + handwritten
+   accents (Caveat, quotes only).
+   ========================================================================== */
+
+/* ---------- Design tokens ---------- */
+:root {
+  /* Brand palette (KidMap brochure) */
+  --cream: #FDF8EE;
+  --cream-2: #F6EDD9;
+  --sky: #6CCBF5;
+  --sky-soft: #BFE8FA;
+  --sky-tint: #EAF6FE;
+  --royal: #1E6FD0;
+  --royal-deep: #155BB5;
+  --navy: #0F2A5C;
+  --navy-deep: #0A1D40;
+  --orange: #F78C2E;
+  --orange-deep: #E6731A;
+  --crimson: #C2185B;
+  --gold: #FFC83D;
+  --cyan: #3DE0F5;
+
+  --ink: #23324F;
+  --body-c: #4A5A7A;
+  --muted-c: #6E7D9C;
+
+  /* Learning-dimension colors */
+  --c-listen: #1E6FD0;
+  --c-speak: #2FA5DF;
+  --c-read: #F78C2E;
+  --c-write: #C2185B;
+
+  --bg: var(--cream);
+  --surface: #FFFFFF;
+  --border: #EDE2CB;
+  --border-strong: #E0D2B2;
+
+  --grad: linear-gradient(135deg, #1E6FD0 0%, #2FA5DF 100%);
+  --grad-warm: linear-gradient(135deg, #F78C2E 0%, #FFC83D 100%);
+
+  --shadow-sm: 0 1px 2px rgba(15, 42, 92, .05), 0 2px 10px rgba(15, 42, 92, .06);
+  --shadow-md: 0 2px 6px rgba(15, 42, 92, .06), 0 12px 32px rgba(15, 42, 92, .10);
+  --shadow-lg: 0 4px 12px rgba(15, 42, 92, .07), 0 26px 60px rgba(15, 42, 92, .15);
+  --shadow-accent: 0 8px 22px rgba(247, 140, 46, .35);
+  --shadow-accent-lg: 0 12px 34px rgba(247, 140, 46, .45);
+
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 30px;
+  --r-pill: 999px;
+
+  --font-display: "Nunito Variable", "Nunito", "Segoe UI Rounded", "Segoe UI",
+    -apple-system, "SF Pro Display", "Trebuchet MS", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Nunito Variable", "Nunito", "Segoe UI Rounded", "Segoe UI",
+    -apple-system, "SF Pro Text", "Trebuchet MS", "Helvetica Neue", Arial, sans-serif;
+  --font-hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --header-h: 74px;
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--body-c);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img, svg { max-width: 100%; }
+img { height: auto; display: block; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.18;
+  letter-spacing: -.012em;
+}
+
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+a { color: var(--royal); text-decoration: none; }
+
+button {
+  font: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+  padding: 0;
+}
+
+/* ---------- Icon defaults (sprite symbols inherit these) ---------- */
+.icon {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.icon--sm { width: 17px; height: 17px; }
+
+/* ---------- Layout primitives ---------- */
+.container {
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 32px);
+}
+
+.section {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(72px, 9vw, 116px) 0;
+  scroll-margin-top: calc(var(--header-h) + 12px);
+}
+
+/* Keep content above absolutely-positioned decorations */
+.section .container { position: relative; z-index: 1; }
+
+/* Sky-blue panel (Solution, Impact) */
+.section--sky {
+  background: var(--sky);
+  color: #1D3A63;
+}
+.section--sky h2, .section--sky h3, .section--sky h4 { color: var(--navy); }
+.section--sky .section-lead { color: #27436E; }
+
+/* Very light sky tint (Features) */
+.section--tint {
+  background: var(--sky-tint);
+}
+
+/* Royal-blue panel (Technology, CTA) */
+.section--royal {
+  background:
+    radial-gradient(720px 420px at 10% 0%, rgba(61, 224, 245, .16), transparent 62%),
+    radial-gradient(720px 420px at 92% 100%, rgba(255, 200, 61, .12), transparent 62%),
+    var(--royal);
+  color: rgba(253, 248, 238, .85);
+}
+.section--royal h2, .section--royal h3, .section--royal h4 { color: var(--cream); }
+.section--royal .section-lead { color: rgba(253, 248, 238, .85); }
+.section--royal .section-statement { color: var(--cream); }
+
+/* ---------- Typography helpers ---------- */
+h1 {
+  font-size: clamp(2.3rem, 4.6vw, 3.7rem);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -.022em;
+  color: var(--navy);
+}
+
+h2 {
+  font-size: clamp(1.85rem, 3.3vw, 2.65rem);
+  font-weight: 800;
+}
+
+.section-head {
+  max-width: 780px;
+  margin: 0 auto clamp(40px, 6vw, 64px);
+  text-align: center;
+}
+
+.section-statement {
+  margin: 24px 0 16px;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+  font-weight: 800;
+  line-height: 1.28;
+  letter-spacing: -.012em;
+  color: var(--navy);
+}
+
+.section-lead {
+  font-size: clamp(1rem, 1.4vw, 1.12rem);
+  color: var(--body-c);
+  line-height: 1.75;
+}
+
+/* ---------- Section title pill (brochure banner) ----------
+   Rounded navy pill, thin glowing cyan outline, gold 4-point
+   sparkle on each side. */
+.title-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(.55rem, 1.2vw, .95rem);
+  background: var(--navy);
+  border: 1.5px solid rgba(61, 224, 245, .85);
+  border-radius: var(--r-pill);
+  padding: clamp(.5rem, 1.2vw, .72rem) clamp(1.25rem, 3vw, 2.1rem);
+  box-shadow:
+    0 0 0 4px rgba(61, 224, 245, .14),
+    0 0 24px rgba(61, 224, 245, .32),
+    0 12px 28px rgba(15, 42, 92, .22);
+}
+.title-pill h2 {
+  margin: 0;
+  font-size: clamp(1.02rem, 2.2vw, 1.42rem);
+  font-weight: 800;
+  letter-spacing: .012em;
+  line-height: 1.25;
+  color: var(--cream);
+}
+/* Slightly stronger glow when the pill sits on a royal-blue panel */
+.section--royal .title-pill {
+  border-color: rgba(61, 224, 245, 1);
+  box-shadow:
+    0 0 0 4px rgba(61, 224, 245, .22),
+    0 0 30px rgba(61, 224, 245, .5),
+    0 12px 28px rgba(10, 29, 64, .35);
+}
+.pill-spark {
+  width: 16px;
+  height: 16px;
+  fill: var(--gold);
+  flex: none;
+  filter: drop-shadow(0 0 5px rgba(255, 200, 61, .65));
+  animation: spark-twinkle 2.8s ease-in-out infinite;
+}
+.pill-spark:last-child { animation-delay: 1.4s; }
+
+/* ---------- Crimson highlight for key words ---------- */
+.hl {
+  color: var(--crimson);
+  font-weight: 800;
+}
+/* Gold variant on royal-blue panels (crimson lacks contrast there) */
+.section--royal .hl { color: var(--gold); }
+
+/* ---------- Handwritten quotes (Caveat — quotes only) ---------- */
+.quote-hand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 48px auto 0;
+  max-width: 760px;
+  font-family: var(--font-hand);
+  font-size: clamp(1.55rem, 3.4vw, 2.3rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--crimson);
+  text-align: center;
+}
+.quote-hand .q-spark {
+  width: 20px;
+  height: 20px;
+  fill: var(--gold);
+  flex: none;
+  animation: spark-twinkle 3.2s ease-in-out infinite;
+}
+.quote-hand .q-spark:last-child { animation-delay: 1.6s; }
+.quote-hand--light { color: var(--gold); }
+.quote-hand--light .q-spark { fill: var(--cyan); }
+
+/* ---------- Gradient text accent — used sparingly ---------- */
+.grad {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.grad--light {
+  background: linear-gradient(120deg, #FFC83D 0%, #3DE0F5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* ---------- Scroll-triggered reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity .8s var(--ease-out) var(--d, 0s),
+    transform .8s var(--ease-out) var(--d, 0s);
+  will-change: opacity, transform;
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hero entrance (plays immediately on load) */
+.fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: fade-up .9s var(--ease-out) var(--d, 0s) forwards;
+}
+@keyframes fade-up {
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Shared keyframes ---------- */
+@keyframes dash-flow {
+  to { stroke-dashoffset: -20; }
+}
+@keyframes float-y {
+  from { transform: translateY(-4px); }
+  to   { transform: translateY(5px); }
+}
+@keyframes chip-float {
+  from { transform: translateY(-3px); }
+  to   { transform: translateY(4px); }
+}
+@keyframes hub-pulse {
+  0%   { transform: scale(.92); opacity: .55; }
+  70%  { opacity: 0; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+@keyframes pulse-dot {
+  0%   { box-shadow: 0 0 0 0 rgba(247, 140, 46, .45); }
+  70%  { box-shadow: 0 0 0 7px rgba(247, 140, 46, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(247, 140, 46, 0); }
+}
+@keyframes spark-twinkle {
+  0%, 100% { transform: scale(.82) rotate(0deg); opacity: .78; }
+  50%      { transform: scale(1.1) rotate(16deg); opacity: 1; }
+}
+@keyframes spark-drift {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+/* ---------- Accessibility ---------- */
+:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -60px;
+  left: 16px;
+  z-index: 300;
+  padding: 10px 18px;
+  background: var(--orange);
+  color: var(--navy);
+  font-weight: 800;
+  font-size: 14px;
+  border-radius: 0 0 12px 12px;
+  transition: top .2s ease;
+}
+.skip-link:focus { top: 0; }
+
+::selection {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar { width: 11px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb {
+  background: #D9CBA6;
+  border-radius: 8px;
+  border: 3px solid var(--cream);
+}
+::-webkit-scrollbar-thumb:hover { background: #C4B183; }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .reveal, .fade-up {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .map-path-flow, .mlink, .map-pulse, .dim-chip, .hero-chip,
+  .hub-pulse, .pulse-dot, .vlink.is-active, .vout,
+  .cmcf-halo, .cmcf-link, .cmcf-out, .cycle-loop__path,
+  .pill-spark, .q-spark, .hero-spark {
+    animation: none !important;
+  }
+}

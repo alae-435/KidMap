@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KidMap — AI-Powered Personalised Learning | Every Child Learns Differently</title>
+  <meta name="description" content="KidMap is an AI-powered learning platform that notices what everyone else might miss and connects the dots — observing how a child listens, speaks, reads and writes through game-like activities that adapt to the child's level.">
+  <meta name="theme-color" content="#FDF8EE">
+  <meta property="og:title" content="KidMap — AI-Powered Personalised Learning">
+  <meta property="og:description" content="Every Child Learns Differently. Every Path Should Too. KidMap connects insights across listening, speaking, reading, and writing to build adaptive learning pathways.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="kidmap-logo-wordmark-full.png">
+  <link rel="icon" type="image/png" href="kidmap-logo-wordmark-full.png">
+
+  <!-- Fonts: Fontsource via jsDelivr (free, OFL-licensed, not a Google service).
+       Nunito (rounded friendly sans) + Caveat (handwritten, used ONLY for the
+       short quotes). If offline, the site gracefully falls back to the system
+       font stack in css/base.css -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/nunito@5/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/caveat@5/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/caveat@5/700.css">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       ICON SPRITE (inline SVG symbols — no external icon fonts)
+       ============================================================ -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 14v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="13" width="4" height="7" rx="2"/><rect x="17" y="13" width="4" height="7" rx="2"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 1 3 3v7a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7c2.1 0 3.9.7 5.4 1.7"/><path d="M20.9 9.6C21.6 10.7 22 12 22 12s-3.5 7-10 7c-2 0-3.8-.7-5.3-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M4 4l16 16"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/><path d="M5 16l.5 1.5L7 18l-1.5.5L5 20l-.5-1.5L3 18l1.5-.5z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 1.6C13.2 8 16.2 10.9 22.4 12 16.2 13.1 13.2 16 12 22.4 10.8 16 7.8 13.1 1.6 12 7.8 10.9 10.8 8 12 1.6Z"/></symbol>
+    <symbol id="i-branch" viewBox="0 0 24 24"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a5.5 9 0 0 1 0 18 5.5 9 0 0 1 0-18z"/></symbol>
+    <symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="M3 3l18 18"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3.5 20c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M17.5 15.4c2 .7 3 2.3 3 4.6"/></symbol>
+    <symbol id="i-minds" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.4"/><circle cx="19" cy="6" r="2.4"/><circle cx="12" cy="18" r="2.4"/><path d="M6.9 7.6l3.3 7.9M17.1 7.6l-3.3 7.9M7.4 6h9.2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 7"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V5"/><path d="m5 12 7-7 7 7"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v15"/><path d="m19 12-7 7-7-7"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-3.6 8-10V5.2L12 2 4 5.2V12c0 6.4 8 10 8 10z"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m21 15-4.5-4.5L7 20"/></symbol>
+    <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01M8.5 19h.01M12 19h.01M15.5 19h.01"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 5-2 6.5-2 6.5h16S18 14 18 9"/><path d="M10.2 20.5a2.2 2.2 0 0 0 3.6 0"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4.5 7.5 7.5 5.5 7.5-5.5"/></symbol>
+
+    <!-- Flat brochure-style corner illustrations (self-coloured, decorative) -->
+    <symbol id="ill-book" viewBox="0 0 120 120">
+      <path d="M60 32C50 24 38 21 22 22l0 66c16-1 28 2 38 10 10-8 22-11 38-10V22c-16-1-28 2-38 10Z" fill="#FDEDD9" stroke="#0F2A5C" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M60 32v66" stroke="#0F2A5C" stroke-width="3"/>
+      <path d="M32 38c8 0 16 2 22 6M32 52c8 0 16 2 22 6M66 44c6-4 14-6 22-6M66 58c6-4 14-6 22-6" stroke="#1E6FD0" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M60 4l2.4 6.6L69 13l-6.6 2.4L60 22l-2.4-6.6L51 13l6.6-2.4Z" fill="#FFC83D"/>
+    </symbol>
+    <symbol id="ill-magnifier" viewBox="0 0 120 120">
+      <circle cx="52" cy="50" r="30" fill="#DFF8FD" stroke="#0F2A5C" stroke-width="3"/>
+      <path d="M74 72 98 96" stroke="#0F2A5C" stroke-width="8" stroke-linecap="round"/>
+      <path d="M52 32l2 5.5L59.5 40l-5.5 2.5L52 48l-2-5.5L44.5 40l5.5-2.5Z" fill="#FFC83D"/>
+      <path d="M38 58c4 5 10 7 16 6" stroke="#3DE0F5" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ill-plane" viewBox="0 0 120 120">
+      <path d="M6 56 106 16 84 98 54 72Z" fill="#FDEDD9" stroke="#0F2A5C" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M54 72 106 16 44 86Z" fill="#F78C2E" stroke="#0F2A5C" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M10 94c14-8 26-8 36-3" stroke="#6CCBF5" stroke-width="2.5" fill="none" stroke-dasharray="1 8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ill-puzzle" viewBox="0 0 120 120">
+      <rect x="12" y="34" width="46" height="46" rx="10" fill="#E3F0FD" stroke="#0F2A5C" stroke-width="3"/>
+      <rect x="76" y="34" width="42" height="46" rx="10" fill="#FDEDD9" stroke="#0F2A5C" stroke-width="3"/>
+      <circle cx="67" cy="57" r="11" fill="#F78C2E" stroke="#0F2A5C" stroke-width="3"/>
+      <path d="M60 10l2 5.4 5.4 2-5.4 2-2 5.4-2-5.4-5.4-2 5.4-2Z" fill="#FFC83D"/>
+    </symbol>
+    <symbol id="ill-brain" viewBox="0 0 120 120">
+      <path d="M60 18c-20 0-34 14-34 32 0 8 3 15 8 20v14c0 4 3 7 7 7h38c4 0 7-3 7-7V70c5-5 8-12 8-20 0-18-14-32-34-32Z" fill="#DFF8FD" stroke="#0F2A5C" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M60 18v80M42 42c6 6 6 12 0 18M78 42c-6 6-6 12 0 18" stroke="#1E6FD0" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M60 30l2 5.4 5.4 2-5.4 2-2 5.4-2-5.4-5.4-2 5.4-2Z" fill="#FFC83D"/>
+    </symbol>
+    <symbol id="ill-bulb" viewBox="0 0 120 120">
+      <path d="M60 16a34 34 0 0 1 20 61c-4 3-6 7-6 11H46c0-4-2-8-6-11A34 34 0 0 1 60 16Z" fill="#FFC83D" stroke="#0F2A5C" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M50 96h20M53 104h14" stroke="#0F2A5C" stroke-width="3" stroke-linecap="round"/>
+      <path d="M60 38v20M51 47l9 5 9-5" stroke="#0F2A5C" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M18 30l2.6 7 7 2.6-7 2.6-2.6 7-2.6-7-7-2.6 7-2.6ZM102 24l2.2 6 6 2.2-6 2.2-2.2 6-2.2-6-6-2.2 6-2.2Z" fill="#F78C2E"/>
+    </symbol>
+    <symbol id="ill-star" viewBox="0 0 120 120">
+      <path d="M60 12l13 32 34 4-25 23 7 34-29-17-29 17 7-34-25-23 34-4Z" fill="#FFC83D" stroke="#0F2A5C" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M98 66l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#6CCBF5"/>
+      <circle cx="22" cy="28" r="4" fill="#3DE0F5"/>
+    </symbol>
+    <symbol id="ill-stars" viewBox="0 0 120 120">
+      <path d="M60 8l7 18 18 7-18 7-7 18-7-18-18-7 18-7Z" fill="#FFC83D"/>
+      <path d="M94 54l4.5 11 11 4.5-11 4.5-4.5 11-4.5-11-11-4.5 11-4.5Z" fill="#6CCBF5"/>
+      <path d="M30 62l3.5 9 9 3.5-9 3.5-3.5 9-3.5-9-9-3.5 9-3.5Z" fill="#F78C2E"/>
+      <circle cx="62" cy="92" r="3.5" fill="#3DE0F5"/>
+    </symbol>
+  </svg>
+
+  <!-- ============================================================
+       HEADER / NAVIGATION
+       ============================================================ -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="#hero" aria-label="KidMap — back to top">
+        <!-- Official KidMap logo (full wordmark lockup, white-background PNG).
+             css/components.css applies mix-blend-mode: multiply so the white
+             background disappears into the cream header. A transparent PNG
+             would look even tighter if supplied later. -->
+        <img class="brand__logo" src="kidmap-logo-wordmark-full.png" alt="KidMap">
+      </a>
+
+      <ul class="nav__links">
+        <li><a class="nav__link" href="#problem" data-spylink="problem">Problem</a></li>
+        <li><a class="nav__link" href="#solution" data-spylink="solution">Solution</a></li>
+        <li><a class="nav__link" href="#how-it-works" data-spylink="how-it-works">How It Works</a></li>
+        <li><a class="nav__link" href="#features" data-spylink="features">Features</a></li>
+        <li><a class="nav__link" href="#difference" data-spylink="difference">Why Different</a></li>
+        <li><a class="nav__link" href="#technology" data-spylink="technology">Technology</a></li>
+        <li><a class="nav__link" href="#impact" data-spylink="impact">Impact</a></li>
+        <li><a class="nav__link" href="#team" data-spylink="team">Team</a></li>
+      </ul>
+
+      <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+        <span class="nav__toggle-bar"></span>
+        <span class="nav__toggle-bar"></span>
+      </button>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <ul class="mobile-menu__links">
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#solution">Solution</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#difference">Why Different</a></li>
+        <li><a href="#technology">Technology</a></li>
+        <li><a href="#impact">Impact</a></li>
+        <li><a href="#team">Team</a></li>
+      </ul>
+      <div class="mobile-menu__actions">
+        <a class="btn btn-primary" href="#solution">Discover Our Approach</a>
+        <a class="btn btn-secondary" href="#technology">Explore the Technology</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================================================
+         A · HERO
+         ============================================================ -->
+    <section class="hero" id="hero" data-spy>
+      <!-- Organic corner blobs + sparkles + dashed swoosh (brochure backdrop) -->
+      <div class="hero-blobs" aria-hidden="true">
+        <svg class="blob blob--1" viewBox="0 0 200 200"><path transform="translate(100 100)" d="M43.9,-63.9C57.6,-55.5,70.1,-44.3,76.3,-30.2C82.5,-16.1,82.5,0.9,76.7,15.5C70.9,30.1,59.3,42.3,46.1,51.6C32.9,60.9,18.1,67.3,2.2,64.3C-13.7,61.3,-29.7,48.9,-42.7,35.5C-55.7,22.1,-65.7,7.7,-65.4,-6.6C-65.1,-20.9,-53.5,-35.2,-40.4,-46.2C-27.3,-57.2,-13.7,-64.9,0.9,-66C15.5,-67.1,30.2,-72.3,43.9,-63.9Z"/></svg>
+        <svg class="blob blob--2" viewBox="0 0 200 200"><path transform="translate(100 100)" d="M38.4,-55.7C51.3,-48.9,63.9,-38.6,69.4,-25.4C74.9,-12.2,73.3,3.9,66.9,17.4C60.5,30.9,49.3,41.8,36.8,50.4C24.3,59,10.6,65.3,-2.8,69.1C-16.2,72.9,-29.8,74.2,-40.4,68.4C-51,62.6,-58.6,49.7,-64.2,35.6C-69.8,21.5,-73.4,6.2,-70.3,-7.6C-67.2,-21.4,-57.4,-33.7,-45.3,-44.4C-33.2,-55.1,-16.6,-64.2,-1.1,-62.7C14.4,-61.2,25.5,-62.5,38.4,-55.7Z"/></svg>
+        <svg class="blob blob--3" viewBox="0 0 200 200"><path transform="translate(100 100)" d="M44.1,-57.9C57.9,-46.5,70.3,-34.4,73.4,-19.9C76.5,-5.4,70.3,11.5,60.7,25.5C51.1,39.5,38.1,50.6,23.4,57.4C8.7,64.2,-7.7,66.7,-22.6,62.3C-37.5,57.9,-50.9,46.6,-59.3,32.3C-67.7,18,-71,0.7,-66.9,-14.4C-62.8,-29.5,-51.3,-42.4,-38.5,-54.1C-25.7,-65.8,-12.9,-76.3,0.9,-77.4C14.7,-78.5,30.3,-69.3,44.1,-57.9Z"/></svg>
+      </div>
+      <svg class="hero-spark hero-spark--1" aria-hidden="true"><use href="#i-spark"/></svg>
+      <svg class="hero-spark hero-spark--2" aria-hidden="true"><use href="#i-spark"/></svg>
+      <svg class="hero-spark hero-spark--3" aria-hidden="true"><use href="#i-spark"/></svg>
+      <svg class="swoosh swoosh--hero" viewBox="0 0 220 60" aria-hidden="true"><path d="M4 46C60 6 150 6 216 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 9"/></svg>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="hero-badge fade-up" style="--d:0s">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            AI-Powered Personalised Learning
+          </span>
+          <h1 class="fade-up" style="--d:.08s">
+            Every Child Learns Differently.<br>
+            <span class="grad">Every Path Should Too.</span>
+          </h1>
+          <p class="hero-lead fade-up" style="--d:.16s">
+            KidMap is an AI-powered learning platform that notices what everyone else
+            might miss and <span class="hl">connects the dots</span>, before a child starts
+            to doubt themselves. Through game-like activities that adapt to the child's
+            level, it observes how a child <span class="hl">listens, speaks, reads and writes</span>.
+          </p>
+          <div class="hero-actions fade-up" style="--d:.24s">
+            <a class="btn btn-primary" href="#solution">
+              Discover Our Approach
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+            <a class="btn btn-secondary" href="#technology">Explore the Technology</a>
+          </div>
+          <div class="quote-hand quote-hand--hero fade-up" style="--d:.32s">
+            <svg class="q-spark" aria-hidden="true"><use href="#i-spark"/></svg>
+            <span>&ldquo;A struggle unseen, a future to be seen.&rdquo;</span>
+            <svg class="q-spark" aria-hidden="true"><use href="#i-spark"/></svg>
+          </div>
+        </div>
+
+        <div class="hero-visual fade-up" style="--d:.2s">
+          <div class="visual-panel" id="visualPanel">
+            <svg class="map-svg" viewBox="0 0 620 560" role="img" aria-labelledby="mapTitle">
+              <title id="mapTitle">A personalised learning pathway connecting listening, speaking, reading and writing through AI pattern analysis</title>
+              <defs>
+                <linearGradient id="gPath" x1="0" y1="1" x2="1" y2="0">
+                  <stop offset="0" stop-color="#3DE0F5"/>
+                  <stop offset=".55" stop-color="#6CCBF5"/>
+                  <stop offset="1" stop-color="#FFC83D"/>
+                </linearGradient>
+                <radialGradient id="gHub" cx=".35" cy=".3" r="1">
+                  <stop offset="0" stop-color="#1E6FD0"/>
+                  <stop offset="1" stop-color="#0F2A5C"/>
+                </radialGradient>
+                <radialGradient id="gGlow" cx=".5" cy=".5" r=".5">
+                  <stop offset="0" stop-color="#6CCBF5" stop-opacity=".35"/>
+                  <stop offset="1" stop-color="#6CCBF5" stop-opacity="0"/>
+                </radialGradient>
+                <filter id="fGlow" x="-80%" y="-80%" width="260%" height="260%">
+                  <feGaussianBlur stdDeviation="3.2" result="b"/>
+                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+
+              <circle cx="310" cy="330" r="150" fill="url(#gGlow)"/>
+
+              <g class="map-decor" aria-hidden="true">
+                <path d="M150 210h12M156 204v12"/>
+                <path d="M390 470h12M396 464v12"/>
+                <path d="M560 210h12M566 204v12"/>
+                <circle cx="80" cy="200" r="2.5"/>
+                <circle cx="250" cy="120" r="2.5"/>
+                <circle cx="420" cy="420" r="2.5"/>
+                <circle cx="540" cy="380" r="2.5"/>
+                <circle cx="205" cy="300" r="2.5"/>
+              </g>
+
+              <g class="map-links" aria-hidden="true">
+                <path class="mlink mlink--listening" d="M150 132 C 205 165, 240 235, 280 300"/>
+                <path class="mlink mlink--speaking" d="M434 321 C 405 325, 380 328, 352 330"/>
+                <path class="mlink mlink--reading" d="M186 318 C 230 322, 246 326, 268 330"/>
+                <path class="mlink mlink--writing" d="M470 470 C 430 440, 380 400, 340 360"/>
+              </g>
+
+              <path id="heroPath" class="map-path-glow" d="M60 496 C 160 496, 240 448, 310 330 C 380 212, 430 160, 556 80"/>
+              <path class="map-path" d="M60 496 C 160 496, 240 448, 310 330 C 380 212, 430 160, 556 80"/>
+              <path class="map-path-flow" d="M60 496 C 160 496, 240 448, 310 330 C 380 212, 430 160, 556 80"/>
+
+              <circle r="5" class="map-pulse" filter="url(#fGlow)">
+                <animateMotion dur="9s" begin="0s" repeatCount="indefinite"><mpath href="#heroPath"/></animateMotion>
+              </circle>
+              <circle r="3.2" class="map-pulse map-pulse--trail" filter="url(#fGlow)">
+                <animateMotion dur="9s" begin="4.5s" repeatCount="indefinite"><mpath href="#heroPath"/></animateMotion>
+              </circle>
+
+              <g class="map-nodes" aria-hidden="true">
+                <circle cx="60" cy="496" r="6" class="node-start"/>
+                <text x="60" y="524" class="node-label">Every child's journey</text>
+
+                <circle cx="196" cy="457" r="8.5" class="node-ring"/>
+                <circle cx="196" cy="457" r="4" class="node-dot"/>
+                <text x="196" y="486" text-anchor="middle" class="node-label">Sounds &amp; letters</text>
+
+                <circle cx="256" cy="406" r="8.5" class="node-ring"/>
+                <circle cx="256" cy="406" r="4" class="node-dot"/>
+                <text x="244" y="398" text-anchor="end" class="node-label">Reading fluency</text>
+
+                <circle cx="370" cy="239" r="8.5" class="node-ring"/>
+                <circle cx="370" cy="239" r="4" class="node-dot"/>
+                <text x="392" y="238" class="node-label">Comprehension</text>
+
+                <circle cx="445" cy="158" r="8.5" class="node-ring"/>
+                <circle cx="445" cy="158" r="4" class="node-dot"/>
+                <text x="462" y="163" class="node-label">Confidence</text>
+
+                <circle cx="556" cy="80" r="11" class="node-end-ring"/>
+                <circle cx="556" cy="80" r="4.5" class="node-end-dot"/>
+                <text x="556" y="52" text-anchor="middle" class="node-label node-label--end">New milestones</text>
+              </g>
+
+              <g class="map-hub">
+                <circle cx="310" cy="330" r="48" class="hub-pulse hub-pulse--1"/>
+                <circle cx="310" cy="330" r="48" class="hub-pulse hub-pulse--2"/>
+                <circle cx="310" cy="330" r="40" fill="url(#gHub)"/>
+                <use href="#i-sparkles" x="298" y="318" width="24" height="24" class="hub-icon"/>
+                <text x="310" y="404" text-anchor="middle" class="hub-label">AI Pattern Engine</text>
+              </g>
+
+              <g class="dim-chip dim-chip--listening">
+                <rect x="36" y="96" width="150" height="42" rx="12" class="chip-bg"/>
+                <circle cx="58" cy="117" r="4" class="chip-dot chip-dot--listening"/>
+                <use href="#i-headphones" x="72" y="106" width="22" height="22" class="chip-icon"/>
+                <text x="102" y="121" class="chip-text">Listening</text>
+              </g>
+              <g class="dim-chip dim-chip--speaking">
+                <rect x="434" y="300" width="150" height="42" rx="12" class="chip-bg"/>
+                <circle cx="456" cy="321" r="4" class="chip-dot chip-dot--speaking"/>
+                <use href="#i-mic" x="470" y="310" width="22" height="22" class="chip-icon"/>
+                <text x="500" y="325" class="chip-text">Speaking</text>
+              </g>
+              <g class="dim-chip dim-chip--reading">
+                <rect x="36" y="300" width="150" height="42" rx="12" class="chip-bg"/>
+                <circle cx="58" cy="321" r="4" class="chip-dot chip-dot--reading"/>
+                <use href="#i-book" x="72" y="310" width="22" height="22" class="chip-icon"/>
+                <text x="102" y="325" class="chip-text">Reading</text>
+              </g>
+              <g class="dim-chip dim-chip--writing">
+                <rect x="434" y="470" width="150" height="42" rx="12" class="chip-bg"/>
+                <circle cx="456" cy="491" r="4" class="chip-dot chip-dot--writing"/>
+                <use href="#i-pencil" x="470" y="480" width="22" height="22" class="chip-icon"/>
+                <text x="500" y="495" class="chip-text">Writing</text>
+              </g>
+            </svg>
+
+            <div class="hero-chip hero-chip--1" aria-hidden="true">
+              <span class="hero-chip__icon"><svg class="icon icon--sm"><use href="#i-sparkles"/></svg></span>
+              <div><strong>Cross-dimension pattern found</strong><span>listening · reading</span></div>
+            </div>
+            <div class="hero-chip hero-chip--2" aria-hidden="true">
+              <span class="hero-chip__icon hero-chip__icon--blue"><svg class="icon icon--sm"><use href="#i-branch"/></svg></span>
+              <div><strong>Pathway adapted</strong><span>difficulty adjusted</span></div>
+            </div>
+            <div class="hero-chip hero-chip--3" aria-hidden="true">
+              <span class="hero-chip__icon hero-chip__icon--gold"><svg class="icon icon--sm"><use href="#i-target"/></svg></span>
+              <div><strong>Exercise matched</strong><span>to current level</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         B · THE PROBLEM
+         ============================================================ -->
+    <section class="problem section" id="problem" data-spy>
+      <svg class="deco deco--magnifier" aria-hidden="true"><use href="#ill-magnifier"/></svg>
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="title-pill">
+            <svg class="pill-spark" aria-hidden="true"><use href="#i-spark"/></svg>
+            <h2>The Problem</h2>
+            <svg class="pill-spark" aria-hidden="true"><use href="#i-spark"/></svg>
+          </div>
+          <p class="section-statement">Education Wasn't Designed for Every Mind.</p>
+          <p class="section-lead">
+            Many children face persistent difficulties in reading, spelling, written expression,
+            mathematics or language processing, yet the signs appear only sporadically across school
+            and home. When these observations are not connected, <span class="hl">support is delayed</span>,
+            and the child quietly pays the price: they may begin to believe they are
+            <span class="hl">"not smart enough"</span>, stop raising their hand, and learn to feel
+            ashamed of learning. This matters especially in
+            <span class="hl">multilingual settings like Morocco</span>, where children move between
+            several languages and natural pronunciation in their own dialect should not be treated
+            as an error.
+          </p>
+        </div>
+
+        <div class="problem-grid">
+          <article class="card problem-card reveal" style="--d:0s">
+            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-minds"/></svg></span>
+            <h3>Different learning needs</h3>
+            <p>Persistent difficulties in reading, spelling, written expression, mathematics or language processing — each child's mind works differently.</p>
+          </article>
+          <article class="card problem-card reveal" style="--d:.08s">
+            <span class="icon-tile icon-tile--blue"><svg class="icon" aria-hidden="true"><use href="#i-eye-off"/></svg></span>
+            <h3>Difficulties going unnoticed</h3>
+            <p>The signs appear only sporadically across school and home — scattered observations that are easy to miss, and easy to dismiss.</p>
+          </article>
+          <article class="card problem-card reveal" style="--d:.16s">
+            <span class="icon-tile icon-tile--crimson"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span>
+            <h3>Limited individualized support</h3>
+            <p>When observations are not connected, support is delayed — and the child quietly pays the price.</p>
+          </article>
+          <article class="card problem-card reveal" style="--d:.24s">
+            <span class="icon-tile icon-tile--gold"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>
+            <h3>Approaches that fail to adapt</h3>
+            <p>Teaching that rarely adjusts to the way an individual child learns — or to the several languages they move between.</p>
+          </article>
+        </div>
+
+        <div class="quote-hand reveal" style="--d:.1s">
+          <svg class="q-spark" aria-hidden="true"><use href="#i-spark"/></svg>
+          <span>&ldquo;The challenge is not a lack of ability, but the failure to recognize and address different learning needs.&rdquo;</span>
+          <svg class="q-spark" aria-hidden="true"><use href="#i-spark"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         C · OUR SOLUTION
+         ============================================================ -->
+    <section class="solution section section--sky" id="solution" data-spy>
+      <svg class="deco deco--stars" aria-hidden="true"><use href="#ill-stars"/></svg>
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="title-pill">
+            <svg class="pill-spark" aria-hidden="true"><use href="#i-spark"/></svg>
+            <h2>Our Solution</h2>
+            <svg class="pill-spark" aria-hidden="true"><use href="#i-spark"/></svg>
+          </div>
+          <p class="section-statement">One Child. A Connected Understanding. A Personalized Path.</p>
+          <p class="section-lead">
+            The four skills are <span class="hl">deeply linked</span>: a problem in listening can
+            affect reading, and reading can shape spelling and writing. KidMap links these scattered
+            signals into <span class="hl">one evolving learning profile</span> — a living picture of
+            the child's strengths, needs and progress.
+          </p>
+        </div>
+
+        <div class="solution-grid">
+          <div class="solution-viz reveal" style="--d:.05s">
+            <svg id="solutionViz" class="viz-svg" viewBox="0 0 520 460" role="group" aria-label="Interactive diagram: four learning dimensions connect to an AI pattern engine that generates a personalised learning pathway">
+              <defs>
+                <linearGradient id="gPathViz" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#1E6FD0"/>
+                  <stop offset="1" stop-color="#3DE0F5"/>
+                </linearGradient>
+                <radialGradient id="gHubViz" cx=".35" cy=".3" r="1">
+                  <stop offset="0" stop-color="#1E6FD0"/>
+                  <stop offset="1" stop-color="#0F2A5C"/>
+                </radialGradient>
+              </defs>
+
+              <path class="vlink" data-dim="listening" d="M128 105 C 160 118, 195 128, 224 148"/>
+              <path class="vlink" data-dim="speaking" d="M392 105 C 360 118, 325 128, 296 148"/>
+              <path class="vlink" data-dim="reading" d="M128 275 C 160 262, 195 252, 224 212"/>
+              <path class="vlink" data-dim="writing" d="M392 275 C 360 262, 325 252, 296 212"/>
+
+              <g class="viz-node" data-dim="listening" role="button" tabindex="0" aria-label="Explore the listening dimension">
+                <circle cx="105" cy="85" r="38" class="vnode-halo"/>
+                <circle cx="105" cy="85" r="32" class="vnode"/>
+                <use href="#i-headphones" x="94" y="74" width="22" height="22" class="vnode-icon"/>
+                <text x="105" y="36" text-anchor="middle" class="vnode-label">Listening</text>
+              </g>
+              <g class="viz-node" data-dim="speaking" role="button" tabindex="0" aria-label="Explore the speaking dimension">
+                <circle cx="415" cy="85" r="38" class="vnode-halo"/>
+                <circle cx="415" cy="85" r="32" class="vnode"/>
+                <use href="#i-mic" x="404" y="74" width="22" height="22" class="vnode-icon"/>
+                <text x="415" y="36" text-anchor="middle" class="vnode-label">Speaking</text>
+              </g>
+              <g class="viz-node" data-dim="reading" role="button" tabindex="0" aria-label="Explore the reading dimension">
+                <circle cx="105" cy="295" r="38" class="vnode-halo"/>
+                <circle cx="105" cy="295" r="32" class="vnode"/>
+                <use href="#i-book" x="94" y="284" width="22" height="22" class="vnode-icon"/>
+                <text x="105" y="349" text-anchor="middle" class="vnode-label">Reading</text>
+              </g>
+              <g class="viz-node" data-dim="writing" role="button" tabindex="0" aria-label="Explore the writing dimension">
+                <circle cx="415" cy="295" r="38" class="vnode-halo"/>
+                <circle cx="415" cy="295" r="32" class="vnode"/>
+                <use href="#i-pencil" x="404" y="284" width="22" height="22" class="vnode-icon"/>
+                <text x="415" y="349" text-anchor="middle" class="vnode-label">Writing</text>
+              </g>
+
+              <g class="viz-hub">
+                <circle cx="260" cy="180" r="46" fill="url(#gHubViz)"/>
+                <use href="#i-sparkles" x="248" y="168" width="24" height="24" class="viz-hub-icon"/>
+                <text x="260" y="252" text-anchor="middle" class="viz-hub-label">AI Pattern Engine</text>
+              </g>
+
+              <path class="vout" d="M260 226 C 260 248, 260 260, 260 282"/>
+              <path class="vout-arrow" d="M254 276l6 6 6-6"/>
+
+              <g class="viz-pathway">
+                <rect x="155" y="284" width="210" height="52" rx="26" fill="#0F2A5C"/>
+                <circle cx="172" cy="310" r="3.2" class="viz-pathway-dot"/>
+                <circle cx="194" cy="310" r="3.2" class="viz-pathway-dot"/>
+                <circle cx="216" cy="310" r="3.2" class="viz-pathway-dot"/>
+                <text x="228" y="315" class="viz-pathway-text">Personalised Path</text>
+                <path d="M344 303l7 7-7 7" class="viz-pathway-arrow"/>
+              </g>
+            </svg>
+            <p class="viz-caption">Illustrative visualization of KidMap's connected approach. Select a dimension to explore it.</p>
+          </div>
+
+          <div class="dim-panel reveal" style="--d:.15s">
+            <div class="dim-tabs" role="tablist" aria-label="Learning dimensions">
+              <button class="dim-tab is-active" data-dim="listening" role="tab" aria-selected="true" id="tab-listening" aria-controls="dimBody">Listening</button>
+              <button class="dim-tab" data-dim="speaking" role="tab" aria-selected="false" id="tab-speaking" aria-controls="dimBody">Speaking</button>
+              <button class="dim-tab" data-dim="reading" role="tab" aria-selected="false" id="tab-reading" aria-controls="dimBody">Reading</button>
+              <button class="dim-tab" data-dim="writing" role="tab" aria-selected="false" id="tab-writing" aria-controls="dimBody">Writing</button>
+            </div>
+
+            <div class="dim-panel__body" id="dimBody" aria-live="polite">
+              <div class="dim-panel__head">
+                <span class="dim-panel__icon" id="dimIcon"><svg class="icon" aria-hidden="true"><use href="#i-headphones"/></svg></span>
+                <h3 id="dimTitle">Listening</h3>
+              </div>
+              <p id="dimDesc">How a child understands spoken language, follows instructions, and processes information by ear.</p>
+              <div class="dim-panel__block">
+                <span class="dim-panel__label">What KidMap is designed to observe</span>
+                <ul class="dim-obs" id="dimObs">
+                  <li>Comprehension of spoken stories and explanations</li>
+                  <li>Responses to verbal instructions</li>
+                  <li>Auditory attention and focus patterns</li>
+                </ul>
+              </div>
+              <div class="dim-panel__resp">
+                <span class="dim-panel__label">Pathway response — example</span>
+                <p id="dimResp">A strength in listening can become the anchor for supporting reading comprehension.</p>
+              </div>
+            </div>
+
+            <p class="dim-panel__note">
+              Illustrative examples. KidMap analyses learning patterns to adapt education.
+
+            </p>
+          </div>
+        </div>
+
+        <!-- Compact table: difficulties KidMap helps surface early patterns for -->
+        <div class="patterns-card reveal" style="--d:.1s">
+          <h3 class="patterns-title">Difficulties KidMap helps surface early patterns for</h3>
+          <div class="patterns-scroll">
+            <table class="patterns-table">
+              <thead>
+                <tr><th scope="col">Difficulty</th><th scope="col">Mainly affects</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Dyslexia</td><td>Accurate and fluent reading</td></tr>
+                <tr><td>Dysgraphia</td><td>Handwriting</td></tr>
+                <tr><td>Dysorthographia</td><td>Spelling</td></tr>
+                <tr><td>Developmental Language Disorder</td><td>Understanding and using spoken language</td></tr>
+                <tr><td>Dyscalculia</td><td>Numbers and mathematical reasoning</td></tr>
+                <tr><td>Dyspraxia</td><td>Planning and coordinating movements</td></tr>
+                <tr><td>Auditory Processing Disorder</td><td>Interpreting sounds</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="patterns-note">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-shield"/></svg>
+            KidMap surfaces early patterns to support adults.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         D · HOW KIDMAP WORKS
+         ============================================================ -->
+    <section class="how section" id="how-it-works" data-spy>
+      <svg class="deco deco--plane" aria-hidden="true"><use href="#ill-plane"/></svg>
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="title-pill">
+            <svg class="pill-spark" aria-hidden="true"><use href="#i-spark"/></svg>
+            <h2>How KidMap Works</h2>
+            <svg class="pill-spark" aria-hidden="true"><use href="#i-spark"/></svg>
+          </div>
+          <p class="section-statement">Play. Observe. Connect. Explain. Personalise. Support.</p>
+          <p class="section-lead">
+            The learning cycle as a connected looping timeline — six steps, always in motion,
+            each one feeding the next.
+          </p>
+        </div>
+
+        <ol class="steps" id="stepsTrack">
+          <li class="step reveal" style="--d:0s">
+            <div class="step-marker">
+              <span class="step-num">01</span>
+              <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg></span>
+            </div>
+            <h3>Play</h3>
+            <p>Short activities presented as games — matched to the child's level.</p>
+          </li>
+          <li class="step reveal" style="--d:.08s">
+            <div class="step-marker">
+              <span class="step-num">02</span>
+              <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></span>
+            </div>
+            <h3>Observe</h3>
+            <p>Records responses relevant to each skill.</p>
+          </li>
+          <li class="step reveal" style="--d:.16s">
+            <div class="step-marker">
+              <span class="step-num">03</span>
+              <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-branch"/></svg></span>
+            </div>
+            <h3>Connect</h3>
+            <p>Links similar patterns across skills.</p>
+          </li>
+          <li class="step reveal" style="--d:.24s">
+            <div class="step-marker">
+              <span class="step-num">04</span>
+              <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg></span>
+            </div>
+            <h3>Explain</h3>
+            <p>Findings in language adults understand.</p>
+          </li>
+          <li class="step reveal" style="--d:.32s">
+            <div class="step-marker">
+              <span class="step-num">05</span>
+              <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span>
+            </div>
+            <h3>Personalise</h3>
+            <p>Next exercises matched to the child's level.</p>
+          </li>
+          <li class="step reveal" style="--d:.4s">
+            <div class="step-marker">
+              <span class="step-num">06</span>
+              <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>
+            </div>
+            <h3>Support</h3>
+            <p>Parents, teachers and therapists act on shared information.</p>
+          </li>
+        </ol>
+
+        <!-- The loop: step 06 feeds back into step 01 -->
+        <svg class="cycle-loop" viewBox="0 0 1000 90" aria-hidden="true">
+          <path class="cycle-loop__path" d="M935 6 C 935 62, 830 78, 500 78 C 170 78, 65 62, 65 10"/>
+          <path class="cycle-loop__arrow" d="M53 24 L65 6 L79 22"/>
+        </svg>
+        <p class="cycle-note">
+          <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+          The cycle then begins again, so the profile grows richer as the child progresses.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         E · ONE PROFILE, FOUR INTERFACES
+         ============================================================ -->
+    <section class="interfaces section section--sky" id="interfaces" data-spy>
+      <svg class="deco deco--stars-alt" aria-hidden="true"><use href="#ill-stars"/></svg>
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="title-pill">
+            <svg class="pill-spark" aria-hidden="true"><use href="#i-spark"/></svg>
+            <h2>One Profile, Four Interfaces</h2>
+            <svg class="pill-spark" aria-hidden="true"><use href="#i-spark"/></svg>
+          </div>
+          <p class="section-statement">One evolving profile, four purpose-built views.</p>
+          <p class="section-lead">
+            The same learning profile, designed for the people around the child —
+            everyone sees what matters for their role.
+          </p>
+        </div>
+
+        <div class="interfaces-grid">
+          <article class="card feature-card reveal" style="--d:0s">
+            <span class="icon-tile icon-tile--gold"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg></span>
+            <h3>Children</h3>
+            <p>Play personalised activities and talk with a friendly AI companion.</p>
+          </article>
+          <article class="card feature-card reveal" style="--d:.08s">
+            <span class="icon-tile icon-tile--crimson"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span>
+            <h3>Parents</h3>
+            <p>Simple progress reports, the ability to add exercises, and the option to delete their child's data at any time. Parents also receive an alert if the companion's gentle follow-up questions suggest a possible concern such as bullying — a concise summary, not the whole conversation.</p>
+          </article>
+          <article class="card feature-card reveal" style="--d:.16s">
+            <span class="icon-tile icon-tile--blue"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>
+            <h3>Teachers</h3>
+            <p>Assign their own exercises and see AI results to choose the next ones.</p>
+          </article>
+          <article class="card feature-card reveal" style="--d:.24s">
+            <span class="icon-tile icon-tile--cyan"><svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg></span>
+            <h3>Therapists</h3>
+            <p>Receive detected patterns as a structured starting point for their own professional assessment.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         F · KEY FEATURES
+         ============================================================ -->
+    <section class="features section section--tint" id="features" data-spy>
+      <svg class="deco deco--puzzle" aria-hidden="true"><use href="#ill-puzzle"/></svg>
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="title-pill">
+            <svg class="pill-spark" aria-hidden="true"><use href="#i-spark"/></svg>
+            <h2>Key Features</h2>
+            <svg class="pill-spark" aria-hidden="true"><use href="#i-spark"/></svg>
+          </div>
+          <p class="section-statement">Thoughtful features, built around real children.</p>
+          <p class="section-lead">
+            Practical capabilities designed for real classrooms and real homes —
+            so personalised learning reaches every child, everywhere.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="card feature-card reveal" style="--d:0s">
+            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span>
+            <h3>Adaptive learning</h3>
+            <p>Knowledge tracing and Item Response Theory match exercises to each child's level.</p>
+          </article>
+          <article class="card feature-card reveal" style="--d:.07s">
+            <span class="icon-tile icon-tile--blue"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></span>
+            <h3>Multilingual and accent-aware</h3>
+            <p>Darija, Amazigh (Tamazight), Arabic, French, English and Mandarin Chinese — recognising accepted pronunciations, so natural variation is never mistaken for a difficulty.</p>
+          </article>
+          <article class="card feature-card reveal" style="--d:.14s">
+            <span class="icon-tile icon-tile--sky"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>
+            <h3>One profile, every language</h3>
+            <p>Children can mix languages; parents can choose separate tracks.</p>
+          </article>
+          <article class="card feature-card reveal" style="--d:.21s">
+            <span class="icon-tile icon-tile--cyan"><svg class="icon" aria-hidden="true"><use href="#i-cloud-off"/></svg></span>
+            <h3>Works offline</h3>
+            <p>An offline-first design keeps learning going wherever the child is — and syncs with parental consent.</p>
+          </article>
+          <article class="card feature-card reveal" style="--d:.28s">
+            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></span>
+            <h3>Early signals</h3>
+            <p>Gentle, graded signals such as <span class="hl">"worth monitoring"</span> and <span class="hl">"more data needed"</span> — early patterns, not verdicts.</p>
+          </article>
+          <article class="card feature-card reveal" style="--d:.35s">
+            <span class="icon-tile icon-tile--gold"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></span>
+            <h3>Explainable AI alerts with SHAP</h3>
+            <p>Alerts that show not just what was noticed, but why — explainable with SHAP.</p>
+          </article>
+          <article class="card feature-card reveal" style="--d:.42s">
+            <span class="icon-tile icon-tile--crimson"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span>
+            <h3>Privacy by design</h3>
+            <p>Parental consent, encryption, deletion on request, raw audio and images auto-deleted, no voiceprints or speaker identification.</p>
+          </article>
+          <article class="card feature-card reveal" style="--d:.49s">
+            <span class="icon-tile icon-tile--blue"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span>
+            <h3>Child-friendly AI companion</h3>
+            <p>A friendly companion children can talk to as they play and learn.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         G · WHAT MAKES KIDMAP DIFFERENT
+         ============================================================ -->
+    <section class="difference section" id="difference" data-spy>
+      <svg class="deco deco--star" aria-hidden="true"><use href="#ill-star"/></svg>
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="title-pill">
+            <svg class="pill-spark" aria-hidden="true"><use href="#i-spark"/></svg>
+            <h2>What Makes KidMap Different</h2>
+            <svg class="pill-spark" aria-hidden="true"><use href="#i-spark"/></svg>
+          </div>
+          <p class="section-statement">CMCF — Cross-Modal Confusion Fusion.</p>
+          <p class="section-lead">
+            KidMap's central innovation asks one question:
+            <span class="hl">does the same confusion reappear when the child uses a different skill?</span>
+          </p>
+        </div>
+
+        <div class="cmcf-panel reveal" style="--d:.05s">
+          <div class="cmcf-text">
+            <span class="cmcf-tag">Illustrative example</span>
+            <h3>One confusion, three skills</h3>
+            <p>
+              A child struggles to tell <strong>/b/</strong> and <strong>/p/</strong> apart
+              while listening, swaps them while speaking, and later confuses the matching
+              letters in writing.
+            </p>
+            <p>
+              Separately these look like three minor errors;
+              <span class="hl">connected</span>, they suggest
+              <span class="hl">one recurring pattern</span> that deserves attention.
+            </p>
+          </div>
+
+          <div class="cmcf-diagram">
+            <svg class="cmcf-svg" viewBox="0 0 520 320" role="img" aria-label="Illustrative diagram: the same b and p confusion appears while listening, speaking and writing, and connects into one recurring pattern">
+              <path class="cmcf-link" d="M198 62 C 252 80, 272 120, 278 138"/>
+              <path class="cmcf-link" d="M198 160 C 240 158, 252 157, 266 156"/>
+              <path class="cmcf-link" d="M198 258 C 252 240, 272 192, 278 174"/>
+
+              <g class="cmcf-node cmcf-node--1">
+                <circle cx="78" cy="62" r="30" class="cmcf-halo"/>
+                <circle cx="78" cy="62" r="26" class="cmcf-circle"/>
+                <use href="#i-headphones" x="67" y="51" width="22" height="22" class="cmcf-icon cmcf-icon--listen"/>
+                <text x="78" y="112" text-anchor="middle" class="cmcf-label">Listening</text>
+                <g class="cmcf-token"><rect x="132" y="48" width="66" height="28" rx="14"/><text x="165" y="66" text-anchor="middle">/b/ ⇄ /p/</text></g>
+              </g>
+              <g class="cmcf-node cmcf-node--2">
+                <circle cx="78" cy="160" r="30" class="cmcf-halo"/>
+                <circle cx="78" cy="160" r="26" class="cmcf-circle"/>
+                <use href="#i-mic" x="67" y="149" width="22" height="22" class="cmcf-icon cmcf-icon--speak"/>
+                <text x="78" y="210" text-anchor="middle" class="cmcf-label">Speaking</text>
+                <g class="cmcf-token"><rect x="132" y="146" width="66" height="28" rx="14"/><text x="165" y="164" text-anchor="middle">/b/ ⇄ /p/</text></g>
+              </g>
+              <g class="cmcf-node cmcf-node--3">
+                <circle cx="78" cy="258" r="30" class="cmcf-halo"/>
+                <circle cx="78" cy="258" r="26" class="cmcf-circle"/>
+                <use href="#i-pencil" x="67" y="247" width="22" height="22" class="cmcf-icon cmcf-icon--write"/>
+                <text x="78" y="308" text-anchor="middle" class="cmcf-label">Writing</text>
+                <g class="cmcf-token"><rect x="132" y="244" width="66" height="28" rx="14"/><text x="165" y="262" text-anchor="middle">b ⇄ p</text></g>
+              </g>
+
+              <g class="cmcf-hub">
+                <circle cx="308" cy="156" r="34" fill="#0F2A5C"/>
+                <use href="#i-sparkles" x="297" y="145" width="22" height="22" class="cmcf-hub-icon"/>
+                <text x="308" y="212" text-anchor="middle" class="cmcf-hub-label">CMCF</text>
+              </g>
+
+              <path class="cmcf-out" d="M342 156 C 360 156, 372 156, 386 156"/>
+              <path class="cmcf-out-arrow" d="M380 148l8 8-8 8"/>
+              <g class="cmcf-result">
+                <rect x="396" y="132" width="112" height="48" rx="24" fill="#FFC83D"/>
+                <text x="452" y="153" text-anchor="middle" class="cmcf-result-text">One recurring</text>
+                <text x="452" y="169" text-anchor="middle" class="cmcf-result-text">pattern</text>
+              </g>
+            </svg>
+            <p class="cmcf-caption">The same /b/–/p/ confusion, connected across skills.</p>
+          </div>
+        </div>
+
+        <p class="cmcf-evidence reveal" style="--d:.1s">
+          <span class="vs-icon vs-icon--check"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg></span>
+          The reference implementation passes 13 unit tests and outperforms conventional
+          feature fusion in reproducible experiments.
+        </p>
+
+        <div class="vs-grid">
+          <article class="vs-card reveal" style="--d:0s">
+            <div class="vs-card__side vs-card__side--typical">
+              <span class="vs-icon vs-icon--x"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-x"/></svg></span>
+              <div>
+                <h4>Single-skill practice apps</h4>
+                <p>Drill one skill in isolation — the rest of the picture stays dark.</p>
+              </div>
+            </div>
+            <div class="vs-card__side vs-card__side--kidmap">
+              <span class="vs-icon vs-icon--check"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <div>
+                <h4>The KidMap way</h4>
+                <p>Connects early identification, adaptive learning and connected support in one profile.</p>
+              </div>
+            </div>
+          </article>
+          <article class="vs-card reveal" style="--d:.1s">
+            <div class="vs-card__side vs-card__side--typical">
+              <span class="vs-icon vs-icon--x"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-x"/></svg></span>
+              <div>
+                <h4>Isolated screening tools</h4>
+                <p>Capture a snapshot in time — then the insight stops there.</p>
+              </div>
+            </div>
+            <div class="vs-card__side vs-card__side--kidmap">
+              <span class="vs-icon vs-icon--check"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <div>
+                <h4>The KidMap way</h4>
+                <p>One profile that keeps evolving as the child learns.</p>
+              </div>
+            </div>
+          </article>
+          <article class="vs-card reveal" style="--d:.2s">
+            <div class="vs-card__side vs-card__side--typical">
+              <span class="vs-icon vs-icon--x"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-x"/></svg></span>
+              <div>
+                <h4>Platforms that only track progress</h4>
+                <p>Track progress after it has already happened.</p>
+              </div>
+            </div>
+            <div class="vs-card__side vs-card__side--kidmap">
+              <span class="vs-icon vs-icon--check"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <div>
+                <h4>The KidMap way</h4>
+                <p>Early identification and adaptive learning, connected in one profile.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="diff-tagline reveal" style="--d:.1s">
+          <svg class="q-spark" aria-hidden="true"><use href="#i-spark"/></svg>
+          <span>Not another practice tool, but the connections other tools leave separate.</span>
+          <svg class="q-spark" aria-hidden="true"><use href="#i-spark"/></svg>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         H · TECHNOLOGY BEHIND KIDMAP
+         ============================================================ -->
+    <section class="technology section section--royal" id="technology" data-spy>
+      <svg class="deco deco--brain" aria-hidden="true"><use href="#ill-brain"/></svg>
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="title-pill">
+            <svg class="pill-spark" aria-hidden="true"><use href="#i-spark"/></svg>
+            <h2>Technology</h2>
+            <svg class="pill-spark" aria-hidden="true"><use href="#i-spark"/></svg>
+          </div>
+          <p class="section-statement">Built on Intelligent Technology. Designed Around Children.</p>
+          <p class="section-lead">
+            KidMap is designed to run on Huawei Cloud, with an
+            <span class="hl">offline-first progressive web app</span> on the child's device —
+            from the child's device down to the cloud.
+          </p>
+        </div>
+
+        <div class="arch">
+          <div class="arch-stack">
+            <div class="arch-layer reveal" style="--d:0s">
+              <div class="arch-layer__head">
+                <span class="arch-layer__num">1</span>
+                <span class="arch-layer__icon"><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg></span>
+                <h3>Application</h3>
+                <span class="arch-badge">Offline-first PWA</span>
+              </div>
+              <p>A React + TypeScript progressive web app on the child's device, with a FastAPI and Celery backend, containerised with Docker and Helm.</p>
+              <div class="arch-chips">
+                <span class="arch-chip">Service worker</span>
+                <span class="arch-chip">IndexedDB</span>
+                <span class="arch-chip">Web Crypto</span>
+                <span class="arch-chip">RTL support</span>
+                <span class="arch-chip">FastAPI + Celery</span>
+                <span class="arch-chip">Docker + Helm</span>
+              </div>
+            </div>
+
+            <div class="arch-arrow reveal" style="--d:.06s" aria-hidden="true">
+              <svg class="icon"><use href="#i-arrow-down"/></svg>
+            </div>
+
+            <div class="arch-layer reveal" style="--d:.1s">
+              <div class="arch-layer__head">
+                <span class="arch-layer__num">2</span>
+                <span class="arch-layer__icon"><svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg></span>
+                <h3>AI</h3>
+                <span class="arch-badge">ModelArts + MindSpore</span>
+              </div>
+              <p>Models developed, trained and served on Huawei Cloud — including the CMCF engine as its own service.</p>
+              <div class="arch-chips">
+                <span class="arch-chip">ModelArts · DevEnviron notebooks, data labelling, Ascend/GPU training, managed inference</span>
+                <span class="arch-chip">MindSpore + CANN · handwriting CNN, ONNX export for in-browser inference</span>
+                <span class="arch-chip">ModelArts Studio MaaS · child-friendly AI companion, RAG, content moderation</span>
+                <span class="arch-chip">SIS + OCR · speech and text recognition</span>
+                <span class="arch-chip">CMCF engine · its own service</span>
+              </div>
+            </div>
+
+            <div class="arch-arrow reveal" style="--d:.16s" aria-hidden="true">
+              <svg class="icon"><use href="#i-arrow-down"/></svg></div>
+
+            <div class="arch-layer reveal" style="--d:.2s">
+              <div class="arch-layer__head">
+                <span class="arch-layer__num">3</span>
+                <span class="arch-layer__icon"><svg class="icon" aria-hidden="true"><use href="#i-server"/></svg></span>
+                <h3>Data</h3>
+                <span class="arch-badge">Managed data services</span>
+              </div>
+              <p>Managed data services — with KMS encryption and lifecycle auto-deletion on OBS.</p>
+              <div class="arch-chips">
+                <span class="arch-chip">RDS for MySQL</span>
+                <span class="arch-chip">DCS for Redis</span>
+                <span class="arch-chip">DMS for RabbitMQ</span>
+                <span class="arch-chip">OBS · KMS encryption, lifecycle auto-deletion</span>
+                <span class="arch-chip">DLI</span>
+              </div>
+            </div>
+
+            <div class="arch-arrow reveal" style="--d:.26s" aria-hidden="true">
+              <svg class="icon"><use href="#i-arrow-down"/></svg></div>
+
+            <div class="arch-layer reveal" style="--d:.3s">
+              <div class="arch-layer__head">
+                <span class="arch-layer__num">4</span>
+                <span class="arch-layer__icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>
+                <h3>Compute and network</h3>
+                <span class="arch-badge">Scalable foundation</span>
+              </div>
+              <p>A scalable, dependable foundation for learning that happens anywhere.</p>
+              <div class="arch-chips">
+                <span class="arch-chip">VPC</span>
+                <span class="arch-chip">ECS (incl. GPU)</span>
+                <span class="arch-chip">CCE with Auto Scaling</span>
+                <span class="arch-chip">SWR</span>
+                <span class="arch-chip">ELB</span>
+                <span class="arch-chip">DNS</span>
+                <span class="arch-chip">CDN</span>
+              </div>
+            </div>
+
+            <div class="arch-row">
+              <div class="arch-layer reveal" style="--d:.34s">
+                <div class="arch-layer__head">
+                  <span class="arch-layer__num">5</span>
+                  <span class="arch-layer__icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+                  <h3>Security</h3>
+                  <span class="arch-badge">Cross-cutting</span>
+                </div>
+                <div class="arch-chips">
+                  <span class="arch-chip">IAM</span>
+                  <span class="arch-chip">KMS + CSMS</span>
+                  <span class="arch-chip">WAF</span>
+                  <span class="arch-chip">Anti-DDoS</span>
+                  <span class="arch-chip">Cloud Firewall</span>
+                  <span class="arch-chip">Host Security Service</span>
+                  <span class="arch-chip">CTS audit trail</span>
+                </div>
+              </div>
+              <div class="arch-layer reveal" style="--d:.38s">
+                <div class="arch-layer__head">
+                  <span class="arch-layer__num">6</span>
+                  <span class="arch-layer__icon"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span>
+                  <h3>DevOps</h3>
+                  <span class="arch-badge">Cross-cutting</span>
+                </div>
+                <div class="arch-chips">
+                  <span class="arch-chip">CodeArts · Req, Repo, Check, Build, Deploy, Pipeline, Agent</span>
+                  <span class="arch-chip">Terraform</span>
+                  <span class="arch-chip">Cloud Eye</span>
+                  <span class="arch-chip">AOM</span>
+                  <span class="arch-chip">APM</span>
+                  <span class="arch-chip">LTS</span>
+                  <span class="arch-chip">SMN</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- How Huawei Cloud supports development -->
+          <h3 class="arch-subhead reveal">How Huawei Cloud supports development</h3>
+          <div class="dev-strip">
+            <div class="dev-stage reveal" style="--d:0s">
+              <span class="dev-num">1</span>
+              <h4>Requirement analysis</h4>
+              <p>CodeArts Req</p>
+            </div>
+            <div class="dev-stage reveal" style="--d:.06s">
+              <span class="dev-num">2</span>
+              <h4>Code generation</h4>
+              <p>CodeArts Repo and Agent, with human review</p>
+            </div>
+            <div class="dev-stage reveal" style="--d:.12s">
+              <span class="dev-num">3</span>
+              <h4>Project building</h4>
+              <p>ModelArts, CCE, RDS, OBS</p>
+            </div>
+            <div class="dev-stage reveal" style="--d:.18s">
+              <span class="dev-num">4</span>
+              <h4>Troubleshooting</h4>
+              <p>Cloud Eye, AOM, APM, LTS</p>
+            </div>
+            <div class="dev-stage reveal" style="--d:.24s">
+              <span class="dev-num">5</span>
+              <h4>Deployment</h4>
+              <p>CodeArts Pipeline, Terraform, Helm, CCE</p>
+            </div>
+          </div>
+
+          <!-- AI methods -->
+          <h3 class="arch-subhead reveal">AI methods</h3>
+          <div class="methods-row reveal">
+            <span class="method-chip">Knowledge tracing &amp; Item Response Theory</span>
+            <span class="method-chip">Adapters / fine-tuning for child speech</span>
+            <span class="method-chip">Logistic regression (first model) — gradient boosting and GRU as alternatives</span>
+            <span class="method-chip">SHAP explanations</span>
+            <span class="method-chip">Retrieval-Augmented Generation</span>
+          </div>
+
+          <!-- Data foundation -->
+          <div class="card data-card reveal" style="--d:.05s">
+            <span class="icon-tile icon-tile--gold"><svg class="icon" aria-hidden="true"><use href="#i-server"/></svg></span>
+            <div>
+              <h3>Data foundation</h3>
+              <p>Multilingual datasets covering Darija, Amazigh, Arabic, French, English and Mandarin —
+              speech, text and handwriting — with child-level train/test splits so no child appears in both.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="tech-note reveal">
+          This diagram describes KidMap's designed architecture. It is not yet deployed in
+          production, and there are no live users yet.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         I · ACCESSIBILITY AND IMPACT
+         ============================================================ -->
+    <section class="impact section section--sky" id="impact" data-spy>
+      <svg class="deco deco--bulb" aria-hidden="true"><use href="#ill-bulb"/></svg>
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="title-pill">
+            <svg class="pill-spark" aria-hidden="true"><use href="#i-spark"/></svg>
+            <h2>Impact</h2>
+            <svg class="pill-spark" aria-hidden="true"><use href="#i-spark"/></svg>
+          </div>
+          <p class="section-statement">
+            KidMap helps unlock every child's potential with
+            <span class="hl">intelligent</span>, <span class="hl">compassionate</span>
+            and <span class="hl">inclusive</span> support.
+          </p>
+        </div>
+
+        <div class="impact-cols">
+          <div class="card impact-list reveal" style="--d:0s">
+            <h3>
+              <span class="icon-tile icon-tile--gold"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span>
+              Impact on the child
+            </h3>
+            <ul>
+              <li>Earlier understanding</li>
+              <li>Restored confidence — <em>"play replaces the fear of being judged"</em></li>
+              <li>Personal progress from each child's own starting point</li>
+              <li>Linguistic fairness</li>
+              <li>Continuity without connectivity</li>
+            </ul>
+          </div>
+          <div class="card impact-list reveal" style="--d:.08s">
+            <h3>
+              <span class="icon-tile icon-tile--blue"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>
+              Wider community
+            </h3>
+            <ul>
+              <li>Families gain clarity</li>
+              <li>Teachers direct attention where it matters</li>
+              <li>Therapists begin with organised observations</li>
+              <li>Schools get a consistent way to follow progress</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="sdg-line reveal" style="--d:.1s">
+          <svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg>
+          Aligned with UN Sustainable Development Goal 4: inclusive and equitable quality education.
+        </p>
+
+        <div class="quote-hand quote-hand--impact reveal" style="--d:.12s">
+          <svg class="q-spark" aria-hidden="true"><use href="#i-spark"/></svg>
+          <span>&ldquo;I cannot do this&rdquo; &nbsp;&rarr;&nbsp; &ldquo;I can learn this in my own way.&rdquo;</span>
+          <svg class="q-spark" aria-hidden="true"><use href="#i-spark"/></svg>
+        </div>
+
+        <!-- Pilot targets -->
+        <div class="pilot-wrap reveal" style="--d:.1s">
+          <h3 class="pilot-title">Targets for a supervised pilot, to be validated</h3>
+          <div class="card pilot-card">
+            <div class="patterns-scroll">
+              <table class="pilot-table">
+                <thead>
+                  <tr><th scope="col">Pilot target</th><th scope="col">Target value</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Speech and handwriting recognition accuracy</td><td>≥ 85%</td></tr>
+                  <tr><td>Sensitivity of early indicators</td><td>≥ 80%</td></tr>
+                  <tr><td>Improvement in targeted skills</td><td>≥ 20% after 12 weeks</td></tr>
+                  <tr><td>Weekly activity completion</td><td>≥ 70% of children</td></tr>
+                  <tr><td>Time from first concern to specialist referral</td><td>30% shorter</td></tr>
+                  <tr><td>Time compiling progress observations</td><td>50% less</td></tr>
+                  <tr><td>Cost of initial screening and follow-up</td><td>30–50% lower</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="pilot-note">These are targets, not results.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         J · TEAM
+         ============================================================ -->
+    <section class="team section" id="team" data-spy>
+      <svg class="deco deco--book" aria-hidden="true"><use href="#ill-book"/></svg>
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="title-pill">
+            <svg class="pill-spark" aria-hidden="true"><use href="#i-spark"/></svg>
+            <h2>Team</h2>
+            <svg class="pill-spark" aria-hidden="true"><use href="#i-spark"/></svg>
+          </div>
+          <p class="section-statement">Team KidMap</p>
+          <p class="section-lead">Université Euromed de Fès (UEMF) · Fès, Morocco</p>
+        </div>
+
+        <div class="card team-card reveal" style="--d:.05s">
+          <!-- ── TEAM PHOTO PLACEHOLDER ─────────────────────────────
+               Reserved slot for the official team photo.
+               To install, place the file at:
+                   assets/team-photo.png
+               and replace the inner markup with:
+                   <img src="assets/team-photo.png" alt="Team KidMap">
+               The image keeps its aspect ratio (object-fit: cover).
+          ──────────────────────────────────────────────────────────── -->
+          <div class="team-photo" role="img" aria-label="Team photo placeholder">
+            <!-- <img src="assets/team-photo.png" alt="Team KidMap"> -->
+            <svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>
+            <span>Team photo</span>
+          </div>
+          <div class="team-names">
+            <div class="team-role">
+              <h4>Instructor</h4>
+              <p class="team-name">Abebaw DEGU WORKNEH</p>
+            </div>
+            <div class="team-role">
+              <h4>Students</h4>
+              <p class="team-name">BOUCHMIAA Mohamed</p>
+              <p class="team-name">BENOMAR Alae</p>
+              <p class="team-name">AIT YHIA Zahira</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         K · FINAL CALL TO ACTION
+         ============================================================ -->
+    <section class="cta section section--royal" id="cta">
+      <svg class="deco deco--cta-star" aria-hidden="true"><use href="#ill-star"/></svg>
+      <svg class="swoosh swoosh--cta" viewBox="0 0 220 60" aria-hidden="true"><path d="M4 46C60 6 150 6 216 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 9"/></svg>
+      <div class="container cta-inner">
+        <div class="title-pill reveal">
+          <svg class="pill-spark" aria-hidden="true"><use href="#i-spark"/></svg>
+          <h2>Our Vision</h2>
+          <svg class="pill-spark" aria-hidden="true"><use href="#i-spark"/></svg>
+        </div>
+        <h2 class="cta-title reveal" style="--d:.06s">
+          Different Minds. Personalized Paths.
+          <span class="grad grad--light">Better Opportunities.</span>
+        </h2>
+        <p class="cta-lead reveal" style="--d:.12s">
+          KidMap aspires to turn support from a late response into
+          <span class="hl">early understanding</span>, so that no child is left to believe they
+          are incapable simply because the signs of their difficulty went unnoticed.
+        </p>
+        <p class="cta-closing reveal" style="--d:.18s">
+          Understanding how every child learns, so that every child has the chance to flourish.
+        </p>
+        <button class="btn btn-primary btn--lg reveal" style="--d:.24s" id="backToTop" type="button">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+          Back to Top
+        </button>
+        <p class="cta-note reveal" style="--d:.3s">
+          KidMap is an educational support platform.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       L · FOOTER
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="#hero" aria-label="KidMap — back to top">
+          <!-- Official KidMap logo on a white sticker badge — the PNG has a
+               white background, so it cannot blend on the navy footer; the
+               rounded badge keeps it readable and suits the sticker artwork. -->
+          <span class="footer-logo-badge">
+            <img class="brand__logo" src="kidmap-logo-wordmark-full.png" alt="KidMap">
+          </span>
+        </a>
+        <p class="footer-desc">
+          KidMap is an AI-powered personalised learning platform that notices what everyone
+          else might miss — connecting listening, speaking, reading, and writing into
+          one evolving learning profile.
+        </p>
+        <p class="footer-disclaimer">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-shield"/></svg>
+          KidMap is an educational support platform.
+        </p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer">
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#problem">The Problem</a></li>
+            <li><a href="#solution">Our Solution</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#interfaces">One Profile, Four Interfaces</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Discover</h4>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#difference">What Makes Us Different</a></li>
+            <li><a href="#technology">Technology</a></li>
+            <li><a href="#impact">Impact</a></li>
+            <li><a href="#team">Team</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <a class="footer-mail" href="mailto:Kidmap@gmail.com">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-mail"/></svg>
+          Kidmap@gmail.com
+        </a>
+        <h4>Partners</h4>
+        <div class="footer-partners">
+          <!-- ── PARTNER LOGO PLACEHOLDERS ─────────────────────────────
+               Small reserved slots for the official university and
+               competition partner logos. To install, place the files at:
+                   assets/logo-uemf.png    assets/logo-huawei.png
+               and replace each slot's inner text with:
+                   <img src="assets/logo-uemf.png" alt="Euromed University of Fes logo">
+                   <img src="assets/logo-huawei.png" alt="Huawei logo">
+               Images keep their aspect ratio (object-fit: contain).
+          ──────────────────────────────────────────────────────────── -->
+          <span class="partner-slot" role="img" aria-label="Euromed University of Fes logo placeholder">
+            <!-- <img src="assets/logo-uemf.png" alt="Euromed University of Fes logo"> -->
+            UEMF
+          </span>
+          <span class="partner-slot" role="img" aria-label="Huawei logo placeholder">
+            <!-- <img src="assets/logo-huawei.png" alt="Huawei logo"> -->
+            Huawei
+          </span>
+        </div>
+        <p class="footer-partner-line">11th Huawei ICT Competition · Euromed University of Fes (UEMF)</p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 KidMap. All rights reserved.</p>
+      <p>Built with care for every way a child learns.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/solution-viz.js"></script>
+</body>
+</html>
